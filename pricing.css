@@ -1,0 +1,85 @@
+/* Packages & rates page */
+:root{--line:rgba(0,0,0,.16);--tint:rgba(0,0,0,.035)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--line:rgba(255,255,255,.2);--tint:rgba(255,255,255,.05)}}
+:root[data-theme="dark"]{--line:rgba(255,255,255,.2);--tint:rgba(255,255,255,.05)}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.brand{position:fixed;z-index:30;left:max(1.4rem,4vw);top:calc(env(safe-area-inset-top,0px) + .5rem);height:48px;display:flex;align-items:center;font-size:1.1rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;color:#fff;mix-blend-mode:difference}
+.bar{position:fixed;z-index:15;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px) + 4rem);background:var(--paper)}
+.page{font-size:18px;max-width:68em;margin:0 auto;padding:5.5rem max(1.4rem,5vw) 3rem}
+.page p{max-width:34em}
+.page section{margin-bottom:6em;max-width:none;scroll-margin-top:5.5rem}
+.eyebrow{font-size:.72em;font-weight:500;letter-spacing:.3em;text-transform:uppercase;opacity:.65;margin:0 0 1.2em}
+
+/* hero */
+.hero{padding:clamp(2rem,9vh,5rem) 0 clamp(3.5rem,10vh,6rem)}
+.hero h1{font-size:clamp(3.2rem,10vw,7.4rem);line-height:.95;letter-spacing:-.04em;margin:0 0 .35em}
+.hero h1 em{font-style:normal;font-weight:300;opacity:.45}
+.lead{font-size:1.2em;font-weight:300;line-height:1.5;opacity:.85;margin-bottom:1.8em}
+.pills{display:flex;flex-wrap:wrap;gap:.7em}
+.pills a{display:inline-block;border:1px solid var(--ink);border-radius:99px;padding:.7em 1.5em;font-size:.82em;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);text-decoration:none;transition:background .3s,color .3s}
+.pills a:hover,.pills a:focus-visible{background:var(--ink);color:var(--paper);outline:none}
+
+/* section titles */
+.page section>h2{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1;letter-spacing:-.03em;margin:0 0 .5em}
+.page section>p{opacity:.9}
+
+/* package cards */
+.pkgs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2em;margin:2.4em 0 1.2em}
+.pkg{border:1px solid var(--line);border-radius:22px;background:var(--tint);padding:2em 1.7em 1.7em;transition:transform .45s cubic-bezier(.22,.8,.2,1),background .3s,color .3s,border-color .3s}
+.pkg:hover{transform:translateY(-8px);background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.page .pkg h3{display:block;margin:0 0 1.2em}
+.pkg h3 span:first-child{display:block;font-size:.5em;font-weight:500;letter-spacing:.3em;text-transform:uppercase;opacity:.7;margin-bottom:.9em}
+.pkg .price{display:block;font-size:1.9em;font-weight:300;letter-spacing:-.03em;line-height:1}
+.pkg .list{margin:0}
+.pkg .list li{font-size:.92em;padding:.55em 0;border-top:1px solid var(--line);transition:border-color .3s}
+.pkg:hover .list li{border-color:rgba(127,127,127,.4)}
+.pkg .list small{display:block}
+
+/* info cards */
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:2em;margin:3em 0 1.5em}
+.icard{border-top:1px solid var(--ink);padding-top:1.1em}
+.page .icard h3{font-size:.72em;font-weight:500;letter-spacing:.3em;text-transform:uppercase;margin:0 0 1em}
+.icard p,.icard .list li{font-size:.95em;line-height:1.55}
+.icard .list li{padding:.2em 0}
+.icard p{margin:0}
+.fine{font-size:.85em;opacity:.7;margin-top:2.4em}
+
+/* rate cards */
+.rgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2em;margin-top:2.4em;align-items:start}
+.rcard{border:1px solid var(--line);border-radius:22px;background:var(--tint);padding:1.8em 1.7em 1.2em}
+.page .rcard h3{font-size:.72em;font-weight:500;letter-spacing:.3em;text-transform:uppercase;opacity:.7;margin:0 0 1.2em}
+.rcard p{font-size:.95em;line-height:1.55;margin:0 0 .8em}
+.rcard dl{border:0;margin:0}
+.page .rcard .rates>div{border:0;border-top:1px solid var(--line);padding:.8em 0}
+.rcard .rates dt{font-size:.95em}
+.rcard .rates dd{font-size:1.1em;font-weight:400;letter-spacing:-.01em}
+.rcard .rates.cols .head dd{font-size:.68em;font-weight:500;letter-spacing:.2em;opacity:.65}
+.rcard .rates.cols .head{border-top:0;padding-bottom:.4em}
+.rcard .rates+p,.rcard p+.rates{margin-top:1em}
+
+/* closing line */
+.ask{margin:0 0 3em;opacity:.85}
+.ask a{color:var(--ink)}
+
+/* shared footer, in the normal flow at the end of the page */
+#foot{position:static;mix-blend-mode:normal;color:var(--ink);opacity:1;visibility:visible;border-top:1px solid var(--line);margin:0 max(1.4rem,5vw);padding-top:2rem;padding-bottom:calc(1.6rem + env(safe-area-inset-bottom,0px))}
+#foot a{color:var(--ink)}
+#foot .soc svg{stroke:var(--ink)}
+#foot a:focus-visible{outline-color:var(--ink)}
+
+/* scroll reveal (only when JS is on) */
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,.8,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+.js .pkg.reveal.in:hover{transform:translateY(-8px)}
+.js .pkg.reveal.in{transition:opacity .8s ease,transform .45s cubic-bezier(.22,.8,.2,1),background .3s,color .3s,border-color .3s}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}.pkg,.pills a{transition:none}.pkg:hover,.js .pkg.reveal.in:hover{transform:none}}
+
+@media (max-width:960px){.pkgs,.info{grid-template-columns:1fr}.rgrid{grid-template-columns:1fr}.info{gap:2.2em}}
+@media (max-width:720px){.page{font-size:16px}}
+#foot .soc button{color:var(--ink)}
+#foot .soc button:focus-visible{outline-color:var(--ink)}
+#foot .phone-menu{background:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+#foot .soc .phone-menu a{color:var(--paper)}
+#foot .soc .phone-menu a:hover,#foot .soc .phone-menu a:focus-visible{background:rgba(127,127,127,.3)}
