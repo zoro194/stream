@@ -4,7 +4,7 @@
  var top=$('#top'),bot=$('#bot'),win=$('#win'),flow=$('#flow'),sp=$('#spacer'),foot=$('#foot'),hint=$('#hint'),pwin=$('#pwin'),pimg=$('#portrait'),pph=$('#portraitPh'),phL=0,phT=0,phW=0;
  var BLUR=2,FADE=.8,SMALL=.6,vw,vh,bx,k,hv,fv,ty1,ty2,headH,footH,cH,flowH,R,startC,openLen,closeLen;
  var cl=function(t){return Math.min(1,Math.max(0,t))};
- var ease=function(t){t=cl(t);return t*t*(3-2*t)};
+ var ease=function(t){t=cl(t);return t*t*t*(t*(t*6-15)+10)};
  function place(el,l,t,w,h){el.style.left=l+'px';el.style.top=t+'px';el.style.width=w+'px';el.style.height=h+'px'}
  function layout(){
   vw=innerWidth;vh=innerHeight;
@@ -19,13 +19,13 @@
   flow.style.top=headH+'px';
   flowH=flow.offsetHeight;
   phW=pph.offsetWidth;phL=(vw-phW)/2;phT=pph.offsetTop;pimg.style.width=phW+'px';pimg.style.height=pph.offsetHeight+'px';
-  openLen=.7*vh;closeLen=.7*vh;startC=.3*vh;
+  openLen=.9*vh;closeLen=.9*vh;startC=.3*vh;
   R=startC+flowH+cH+.3*vh;
   sp.style.height=(R+vh)+'px';
-  update();
+  cur=tgt=scrollY;render(cur);
  }
- function update(){
-  var s=scrollY,p=Math.min(ease(s/openLen),ease((R-s)/closeLen));
+ function render(s){
+  var p=Math.min(ease(s/openLen),ease((R-s)/closeLen));
   var sc=SMALL+(1-SMALL)*p;
   top.style.transform='translate3d(0,'+(ty1*p)+'px,0) scale('+sc.toFixed(4)+')';
   bot.style.transform='translate3d(0,'+(ty2*p)+'px,0) scale('+sc.toFixed(4)+')';
@@ -37,6 +37,19 @@
   pimg.style.transform='translate3d('+phL+'px,'+(headH+cH-(s-startC)+phT)+'px,0)';
   var fo=ease((s-(R-.3*vh))/(.2*vh));foot.style.opacity=fo;foot.style.visibility=fo>.02?'visible':'hidden';
   hint.style.opacity=1-ease(s/(.12*vh));
+ }
+ /* glide toward the real scroll position so motion eases in and out */
+ var cur=scrollY,tgt=scrollY,raf=0,last=0,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ function frame(t){
+  var dt=Math.min(64,t-(last||t));last=t;
+  cur+=(tgt-cur)*(1-Math.exp(-dt/110));
+  if(Math.abs(tgt-cur)<.15){cur=tgt;raf=0;last=0}else raf=requestAnimationFrame(frame);
+  render(cur);
+ }
+ function onScroll(){
+  tgt=scrollY;
+  if(still){cur=tgt;render(cur);return}
+  if(!raf)raf=requestAnimationFrame(frame);
  }
  var menu=$('#menu'),mb=$('#menuBtn');
  function setMenu(o){
@@ -62,10 +75,10 @@
    goTo(b.dataset.t,true);
   });
  });
- addEventListener('scroll',function(){requestAnimationFrame(update)},{passive:true});
+ addEventListener('scroll',onScroll,{passive:true});
  addEventListener('resize',layout);
  layout();
- function initial(){var id=location.hash.slice(1);if(id)goTo(id,false)}
+ function initial(){var id=location.hash.slice(1);if(id){goTo(id,false);cur=tgt=scrollY;render(cur)}}
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){layout();initial()});
  addEventListener('load',initial);
 
