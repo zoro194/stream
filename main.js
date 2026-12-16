@@ -42,7 +42,7 @@
   });
   R=Math.max(R,stops[stops.length-1]+closeLen);
   stops.push(R);
-  sp.style.height=(R+vh)+'px';
+  sp.style.height=(R+vh+Math.max(300,.3*vh))+'px';   /* spare scroll room: on phones the address bar hides and the viewport grows, which would otherwise stop the page short of the end */
   cur=tgt=scrollY;render(cur);
  }
  function render(s){
@@ -169,6 +169,7 @@
   var s=secStop[id];if(s==null)return;
   if(smooth)animateTo(s);else scrollTo(0,s);
  }
+ addEventListener('fab-top',function(e){e.preventDefault();animateTo(0)});
  menu.querySelectorAll('button').forEach(function(b){
   b.addEventListener('click',function(){
    setMenu(false);

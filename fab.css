@@ -1,0 +1,28 @@
+/* Floating "+" button — frosted glass, hairline strokes, matches the menu + eyebrow styling */
+#fab{contain:layout;--fg:color-mix(in srgb,var(--paper) 86%,transparent);--hair:color-mix(in srgb,var(--ink) 28%,transparent);position:fixed;z-index:18;right:calc(max(.6rem,calc(4vw - .6rem)) + 2px);bottom:calc(1rem + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:.5rem;font-family:'Jost','Futura','Century Gothic',system-ui,sans-serif}
+#fab .fab-items{display:flex;flex-direction:column;align-items:center;gap:.5rem}
+#fab .fab-item,#fab .fab-main{background:var(--fg);border:1px solid var(--hair);color:var(--ink)}
+#fab .fab-item{position:relative;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;text-decoration:none;opacity:0;visibility:hidden;transform:translateY(12px) scale(.85);pointer-events:none;transition:opacity .3s ease,transform .5s cubic-bezier(.16,.8,.2,1),background .3s,color .3s,visibility 0s linear .5s;-webkit-tap-highlight-color:transparent}
+#fab.open .fab-item{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:opacity .35s ease,transform .6s cubic-bezier(.16,.8,.2,1),background .3s,color .3s,visibility 0s}
+#fab.open .fab-item:nth-last-child(1){transition-delay:.02s}
+#fab.open .fab-item:nth-last-child(2){transition-delay:.07s}
+#fab.open .fab-item:nth-last-child(3){transition-delay:.12s}
+#fab.open .fab-item:nth-last-child(4){transition-delay:.17s}
+#fab.open .fab-item:nth-last-child(5){transition-delay:.22s}
+#fab .fab-item svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+#fab .fab-item:hover,#fab .fab-item:focus-visible{background:var(--ink);color:var(--paper);border-color:var(--ink);outline:none;transition-delay:0s}
+#fab .fab-label{position:absolute;right:calc(100% + .7rem);top:50%;transform:translateY(-50%) translateX(6px);padding:.5em 1em;border-radius:99px;background:var(--fg);border:1px solid var(--hair);color:var(--ink);font-size:10px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s,transform .35s cubic-bezier(.16,.8,.2,1)}
+#fab .fab-item:hover .fab-label,#fab .fab-item:focus-visible .fab-label{opacity:1;transform:translateY(-50%)}
+#fab .fab-main{all:unset;box-sizing:border-box;position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;background:var(--fg);border:1px solid var(--hair);color:var(--ink);transition:background .35s,color .35s,transform .4s cubic-bezier(.16,.8,.2,1)}
+#fab .fab-main:hover,#fab.open .fab-main{background:var(--ink);color:var(--paper)}
+#fab .fab-main:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+/* thin progress ring that fills as you scroll */
+#fab .ring{position:absolute;inset:-1px;width:44px;height:44px;transform:rotate(-90deg);pointer-events:none;overflow:visible}
+#fab .ring circle{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-dasharray:169.65;stroke-dashoffset:169.65;opacity:.9}
+#fab .fab-main .ic{position:absolute;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .55s cubic-bezier(.16,.8,.2,1),opacity .3s ease}
+#fab .ic-plus{transform:none;opacity:1}
+#fab.open .ic-plus{transform:rotate(135deg)}
+#fab .ic-up{transform:translateY(16px);opacity:0}
+#fab.at-bottom .ic-plus{transform:translateY(-16px) rotate(90deg);opacity:0}
+#fab.at-bottom .ic-up{transform:none;opacity:1}
+@media (prefers-reduced-motion:reduce){#fab .fab-item,#fab.open .fab-item,#fab .fab-main,#fab .fab-main .ic,#fab .fab-label{transition:none!important}}

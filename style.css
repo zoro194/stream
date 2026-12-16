@@ -107,17 +107,23 @@ small{font-size:.8em;font-weight:400;opacity:.8}
 @media (prefers-reduced-motion:reduce){#foot .soc button,#foot .phone-menu{transition:none}}
 
 /* ---- menu flip (home page only: main.js adds html.flip) ----
-   The screen (#scene) makes one half-turn so its mirrored back faces us. The glass menu follows a beat later and blurs the inverted logo. */
-html.flip{--turn:.95s;--ease:cubic-bezier(.65,0,.2,1);--P:calc(max(100vw,100vh)*1.8)}
-#scene{position:fixed;inset:0;background:var(--paper);pointer-events:none}
-html.flip #scene{transform:none;transition:transform var(--turn) var(--ease)}
+   The screen (#scene) makes one half-turn so its mirrored back faces us. The glass menu follows a beat later and blurs the inverted logo.
+   Polish: cinematic ease, a soft shadow sweeping across the face as it turns edge-on, and a synced glass panel with a bright leading edge. */
+html.flip{--turn:1s;--ease:cubic-bezier(.76,0,.24,1);--P:calc(max(100vw,100vh)*2.2)}
+#scene{position:fixed;inset:0;background:var(--paper);pointer-events:none;transform-origin:50% 50%;backface-visibility:visible;-webkit-backface-visibility:visible;will-change:transform}
+html.flip #scene{transform:perspective(var(--P)) rotateY(0deg);transition:transform var(--turn) var(--ease)}
 html.flip.menu-open #scene{transform:perspective(var(--P)) rotateY(-180deg)}
-html.flip #menu{transition:transform .8s var(--ease),visibility 0s linear .9s}
-html.flip #menu.open{transition:transform .8s var(--ease) .15s}
-html.flip #menu button{transform:translateX(44px);transition:opacity .45s ease,transform .6s cubic-bezier(.16,.8,.2,1)}
+/* shade that peaks when the face is edge-on, for depth */
+#scene::after{content:"";position:absolute;inset:0;z-index:9;pointer-events:none;opacity:0;background:linear-gradient(to left,rgba(0,0,0,.5),rgba(0,0,0,0) 75%)}
+html.flip.menu-open #scene::after,html.flip.used:not(.menu-open) #scene::after{animation:flipShade var(--turn) ease-in-out}
+@keyframes flipShade{0%,100%{opacity:0}50%{opacity:1}}
+/* glass panel: starts just after the turn begins and lands as the turn finishes */
+html.flip #menu{transition:transform .85s var(--ease),visibility 0s linear .95s;-webkit-backdrop-filter:blur(26px) saturate(1.6);backdrop-filter:blur(26px) saturate(1.6)}
+html.flip #menu.open{transition:transform .85s var(--ease) .12s}
+html.flip #menu button{transform:translateX(32px);transition:opacity .5s ease,transform .7s cubic-bezier(.16,.8,.2,1)}
 html.flip #menu.open button{transform:none;transition-delay:.6s}
-html.flip #menu.open button:nth-child(2){transition-delay:.65s}
-html.flip #menu.open button:nth-child(3){transition-delay:.7s}
-html.flip #menu.open button:nth-child(4){transition-delay:.75s}
-html.flip #menu.open button:nth-child(5){transition-delay:.8s}
-@media (prefers-reduced-motion:reduce){html.flip #scene,html.flip #menu,html.flip #menu.open,html.flip #menu button{transition:none!important;animation:none!important}}
+html.flip #menu.open button:nth-child(2){transition-delay:.66s}
+html.flip #menu.open button:nth-child(3){transition-delay:.72s}
+html.flip #menu.open button:nth-child(4){transition-delay:.78s}
+html.flip #menu.open button:nth-child(5){transition-delay:.84s}
+@media (prefers-reduced-motion:reduce){html.flip #scene,html.flip #scene::after,html.flip #menu,html.flip #menu.open,html.flip #menu button{transition:none!important;animation:none!important}}
