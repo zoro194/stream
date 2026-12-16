@@ -12,7 +12,9 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:'Jost','Futur
 #win{position:fixed;inset:0;overflow:hidden;mix-blend-mode:difference;color:#fff;pointer-events:none;font-size:var(--b,16px)}
 #flow{position:absolute;left:0;right:0;top:0;padding:0 max(7%,calc((100% - 36em)/2));will-change:transform}
 #flow a,#flow button{pointer-events:auto}
-section{margin-bottom:calc(var(--wh,700px)*.45);max-width:34em}
+section{margin-bottom:2.6em;max-width:34em}
+#flow section:last-child{margin-bottom:0}
+html,body{overscroll-behavior:none}
 h1,h2{font-weight:300;letter-spacing:-.025em;line-height:1.02;margin:0 0 .6em}
 h1{font-size:4.2em}
 h2{font-size:2.9em}
@@ -103,3 +105,19 @@ small{font-size:.8em;font-weight:400;opacity:.8}
 #foot .soc .phone-menu a{display:block;width:auto;height:auto;padding:.8em 1em;border-radius:10px;color:#000;font-size:15px;white-space:nowrap;text-decoration:none;transform:none}
 #foot .soc .phone-menu a:hover,#foot .soc .phone-menu a:focus-visible{transform:none;background:rgba(0,0,0,.1)}
 @media (prefers-reduced-motion:reduce){#foot .soc button,#foot .phone-menu{transition:none}}
+
+/* ---- menu flip (home page only: main.js adds html.flip) ----
+   The screen (#scene) makes one half-turn so its mirrored back faces us. The glass menu follows a beat later and blurs the inverted logo. */
+html.flip{--turn:.95s;--ease:cubic-bezier(.65,0,.2,1);--P:calc(max(100vw,100vh)*1.8)}
+#scene{position:fixed;inset:0;background:var(--paper);pointer-events:none}
+html.flip #scene{transform:none;transition:transform var(--turn) var(--ease)}
+html.flip.menu-open #scene{transform:perspective(var(--P)) rotateY(-180deg)}
+html.flip #menu{transition:transform .8s var(--ease),visibility 0s linear .9s}
+html.flip #menu.open{transition:transform .8s var(--ease) .15s}
+html.flip #menu button{transform:translateX(44px);transition:opacity .45s ease,transform .6s cubic-bezier(.16,.8,.2,1)}
+html.flip #menu.open button{transform:none;transition-delay:.6s}
+html.flip #menu.open button:nth-child(2){transition-delay:.65s}
+html.flip #menu.open button:nth-child(3){transition-delay:.7s}
+html.flip #menu.open button:nth-child(4){transition-delay:.75s}
+html.flip #menu.open button:nth-child(5){transition-delay:.8s}
+@media (prefers-reduced-motion:reduce){html.flip #scene,html.flip #menu,html.flip #menu.open,html.flip #menu button{transition:none!important;animation:none!important}}
